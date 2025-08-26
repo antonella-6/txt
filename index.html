@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonella Autuori — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f3f3;                /* grigino */
+    --fg:#222; --muted:#707070; --link:#11a84b;
+    --violet:#7a00ff;            /* titoli viola */
+    --fs:12px; --lh:1.24;
+    --measure: clamp(320px, 58vw, 96ch);  /* desktop ~ metà pagina */
+    --colnum:6ch;
+    --font:'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/var(--lh) var(--font);}
+  a{color:var(--link); text-decoration:none}
+  a:hover{text-decoration:underline}
+  main{padding:16px 14px 96px;max-width:var(--measure);}
+  @media(min-width:960px){main{padding:22px 18px 120px}}
+
+  /* titoli viola */
+  .section-title{margin:.9rem 0 .35rem;font-weight:700;color:var(--violet)}
+
+  .muted{color:var(--muted)}
+  .list{list-style:none;padding:0;margin:0}
+
+  /* layout desktop: colonna indice + testo */
+/* PRIMA: .row usava grid-template-columns: var(--colnum) 1fr;  */
+/* DOPO: la colonna indice si adatta al contenuto e non sfora */
+.row{
+  display:grid;
+  grid-template-columns: fit-content(18ch) 1fr; /* max ~16ch, altrimenti va a capo */
+  column-gap: .8ch;
+  align-items:start;
+}
+
+/* L’indice sta su una colonna sua, senza sovrapporsi */
+.idx{
+  color: var(--muted);
+  white-space: nowrap;   /* niente a-capo nell’indice */
+  display: block;
+}
+
+/* MOBILE: niente griglia = nessuna colonna vuota né overlap */
+@media (max-width: 700px){
+  :root{ --measure: 100vw; }
+  main{ padding:16px 14px 80px; }
+  .row{ display:block; }
+  .idx{ display:inline; margin-right:.6ch; }
+  .txt{ display:inline; }
+}
+
+  /* cursore viola fluo (solo desktop/puntatori precisi) */
+  #cursor-dot{
+    position:fixed; top:0; left:0; width:14px; height:14px;
+    margin-left:-7px; margin-top:-7px; border-radius:50%;
+    background:#d400ff; pointer-events:none; mix-blend-mode:difference;
+    z-index:9999; transform:translate3d(0,0,0);
+  }
+  body{cursor:none}
+  @media (hover:none), (pointer:coarse){
+    #cursor-dot{ display:none }
+    body{ cursor:auto }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- BIO -->
+  <section class="bio" id="bio">Antonella Autuori is a PhD student at RMIT University and the University of Applied Sciences and Arts of Southern Switzerland, where she investigates self-reflective and socio-technical practices of care in our engagements with AI systems. Her research asks what happens if we stop treating data as neutral building blocks and instead see them as living, situated, and contested artefacts. Drawing on critical design methodologies, she approaches annotation and classification not as technical procedures but as relational, interpretative, and playful practices where subjectivity, collectivity, and power intermingle. Resisting deterministic models of machine learning that imagine categories as fixed, she treats classification as a performative practice—emerging through intra-action, negotiation, and collective sense-making. By embracing pluralism and knowledge as situated and multiple, she opens space for data practices that welcome ambiguity and care rather than enforce rigid taxonomies. In her work, datasets are reframed as socio-technical assemblages where values, politics, and collective imagination remain constantly in play.
+  </section>
+
+  <!-- TEACHING -->
+  <div class="section-title">Teaching</div>
+  <ul class="list">
+    <li class="row"><span class="idx">[2024–ongoing]</span> <span class="txt">Data Driven Design I/II — SUPSI, MA Interaction Design (Co-founder & Teacher)</span></li>
+    <li class="row"><span class="idx">[2021–2025]</span><span class="txt">Data Visualisation — IED Turin, BA Creative Communication (Co-founder & Teacher)</span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">AI Methodologies for Climate Change Communication — SUPSI, BA Visual Communication (Lecturer)</span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Create Custom Images with Generative AI — SUPSI, SeDiFo (Coordinator & Teacher)</span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">AI Methodologies for Climate Change Communication — NABA (Coordinator & Teacher)</span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Designing With AI — Interactive Framework @ Polimi, PSSD Master (Lecturer)</span></li>
+    <li class="row"><span class="idx">[2023]</span><span class="txt">Co-Design with AI — SUPSI (Interdisciplinary workshop, Coordinator & Teacher)</span></li>
+    <li class="row"><span class="idx">[2021–ongoing]</span><span class="txt">Thesis mentor — SUPSI BA Visual Communication; SUPSI MA Interaction Design</span></li>
+    <li class="row"><span class="idx">[2022]</span><span class="txt">Machine Learning for Designers — Hongik University, Seoul (Teacher)</span></li>
+    <li class="row"><span class="idx">[2021]</span><span class="txt">Smart Data Sprint — UvA (Data Visualization Tutor)</span></li>
+  </ul>
+
+  <!-- RESEARCH -->
+  <div class="section-title" style="margin-top:1.1rem;">Research</div>
+  <ul class="list">
+    <li class="row"><span class="idx">[2025–ongoing]</span><span class="txt">EuOnAir — Leading Europe’s Responsible AI Revolution in Education — <a href="https://www.euonair.eu/en" target="_blank" rel="noopener">euonair.eu</a></span></li>
+    <li class="row"><span class="idx">[2024–ongoing]</span><span class="txt">Blue City Project — Innosuisse (SUPSI, EPFL Lausanne, ETH Zurich, HES-SO Sion) — <a href="https://www.bluecity.store/" target="_blank" rel="noopener">bluecity.store</a></span></li>
+    <li class="row"><span class="idx">[2024–ongoing]</span><span class="txt">Fucking Tech! Design des sexualités machiniques — HEAD Genève, UNIGE/CMCSS — <a href="https://fuckingtech.bureaudouble.com/" target="_blank" rel="noopener">project site</a></span></li>
+    <li class="row"><span class="idx">[2021–ongoing]</span><span class="txt">MAKEAWARE! Data pills & workshops on antimicrobial resistance — Innosuisse — <a href="https://spearhead-amr.github.io/makeaware/" target="_blank" rel="noopener">project</a></span></li>
+    <li class="row"><span class="idx">[2021–2024]</span><span class="txt">Designing With — Movetia (SUPSI Institute of Design) — <a href="https://designingwithai.ch/" target="_blank" rel="noopener">designingwithai.ch</a></span></li>
+  </ul>
+
+  <!-- PUBLICATIONS -->
+  <div class="section-title" style="margin-top:1.1rem;">Publications</div>
+  <ul class="list">
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Botta, M.; Autuori, A.; Terenghi, G.; Subet, M. — A Design-Stage-Oriented Framework to Introduce AI & ML in Design Education — DRS 2024, Boston — <a href="https://doi.org/10.21606/drs.2024.535" target="_blank" rel="noopener">doi:10.21606/drs.2024.535</a></span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Terenghi, G.; Cangiano, S.; Autuori, A.; Corti, M. — Patient-led Culture of Care via Data Physicalization — DRS 2024, Boston — <a href="https://doi.org/10.21606/drs.2024.419" target="_blank" rel="noopener">doi:10.21606/drs.2024.419</a></span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Omena, J. J.; Autuori, A.; Leite Vasconcelos, E.; Subet, M.; Botta, M. — AI Methodology Map — <em>Sociologica</em> 18(2) — <a href="https://doi.org/10.6092/issn.1971-8853/19566" target="_blank" rel="noopener">doi:10.6092/issn.1971-8853/19566</a></span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Autuori, A. — Video Summarisation Toolkit: methods for video content analysis in social research (Zenodo) — <a href="https://doi.org/10.5281/zenodo.10474654" target="_blank" rel="noopener">doi:10.5281/zenodo.10474654</a></span></li>
+    <li class="row"><span class="idx">[2024]</span><span class="txt">Autuori, A.; Catani, E. — Progettare un Vuoto Tangibile (Zenodo) — <a href="https://doi.org/10.5281/zenodo.10474678" target="_blank" rel="noopener">doi:10.5281/zenodo.10474678</a></span></li>
+    <li class="row"><span class="idx">[2023]</span><span class="txt">AI Methodology Map — conference contribution (Aalborg, MASSHINE/Generative Methods) — <a href="https://doi.org/10.5281/zenodo.10475202" target="_blank" rel="noopener">doi:10.5281/zenodo.10475202</a></span></li>
+  </ul>
+
+</main>
+
+<script>
+/* ===== Cursore viola ===== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  const dot=document.createElement('div'); dot.id='cursor-dot'; document.body.appendChild(dot);
+  document.addEventListener('mousemove', e=>{
+    dot.style.transform=`translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+  });
+});
+
+/* ===== Scrambler (burst su parola all’hover) ===== */
+class Scrambler {
+  constructor(el, steps=26, chars="!<>-_/\\[]{}—=+*^?#@%$&0123456789"){
+    this.el=el; this.steps=steps; this.chars=chars;
+    this.orig=el.textContent; this.raf=null;
+    el.addEventListener('mouseenter',()=>this.run());
+    el.addEventListener('mouseleave',()=>this.restore());
+  }
+  run(){
+    const t=this.orig, n=t.length;
+    const q=Array.from({length:n},(_,i)=>{
+      const s=Math.floor(Math.random()*this.steps/2);
+      return {from:t[i]||"",to:t[i]||"",start:s,end:s+Math.floor(this.steps/2+Math.random()*this.steps/2),c:""};
+    });
+    cancelAnimationFrame(this.raf); let f=0;
+    const tick=()=>{let out="";
+      for(let i=0;i<n;i++){const a=q[i];
+        if(f>=a.end) out+=a.to;
+        else if(f>=a.start){ if(Math.random()<.28) a.c=this.rand(); out+=a.c||this.rand(); }
+        else out+=a.from;
+      }
+      this.el.textContent=out; f++;
+      if(f<=this.steps) this.raf=requestAnimationFrame(tick);
+    }; tick();
+  }
+  restore(){ cancelAnimationFrame(this.raf); this.el.textContent=this.orig; }
+  rand(){ return this.chars[Math.floor(Math.random()*this.chars.length)]; }
+}
+
+/* ===== Wrap parola-per-parola TUTTO il testo (tranne i link) ===== */
+function wrapAllTextNodes(root){
+  const SKIP=new Set(['SCRIPT','STYLE','NOSCRIPT','IFRAME','SVG']);
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode(n){
+      const p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
+      if(SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+      if(p.closest('a')) return NodeFilter.FILTER_REJECT; // MAI nei link
+      return /\S/.test(n.nodeValue)? NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(t=>{
+    const frag=document.createDocumentFragment();
+    t.nodeValue.split(/(\s+)/).forEach(tok=>{
+      if(/\s+/.test(tok)) frag.appendChild(document.createTextNode(tok));
+      else{ const s=document.createElement('span'); s.className='word'; s.textContent=tok; frag.appendChild(s); }
+    });
+    t.parentNode.replaceChild(frag,t);
+  });
+}
+
+/* ===== Attacca lo scramble a ogni parola ===== */
+function attachWordScramble(root){
+  root.querySelectorAll('.word').forEach(w=>{
+    if(!w._scr) w._scr=new Scrambler(w,28);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const root=document.querySelector('main');
+  wrapAllTextNodes(root);
+  attachWordScramble(root);
+});
+</script>
+</body>
+</html>
